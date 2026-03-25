@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>재미있는 구구단 대모험!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="score-board">
+                ⭐ 점수: <span id="score">0</span>
+            </div>
+            <div class="combo-board">
+                🔥 콤보: <span id="combo">0</span>
+            </div>
+        </div>
+
+        <div class="character-area">
+            <span class="mascot" id="mascot">🐯</span>
+            <div class="speech-bubble" id="message">구구단 모험을 시작하자!</div>
+        </div>
+
+        <div class="question-board">
+            <span id="num1">?</span>
+            <span class="operator">×</span>
+            <span id="num2">?</span>
+            <span class="operator">=</span>
+            <span id="answer-box">?</span>
+        </div>
+
+        <div class="options-container" id="options">
+            <!-- 버튼들은 JS로 생성됨 -->
+        </div>
+
+        <!-- 칭찬 이펙트용 빈 컨테이너 -->
+        <div id="effects-container"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

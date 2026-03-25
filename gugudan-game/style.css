@@ -1,0 +1,204 @@
+:root {
+    --primary-color: #ff9a9e;
+    --secondary-color: #fecfef;
+    --text-color: #333;
+    --bg-color: #a18cd1;
+    --bg-gradient: linear-gradient(120deg, #a18cd1 0%, #fbc2eb 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --btn-1: #ff7675;
+    --btn-2: #74b9ff;
+    --btn-3: #55efc4;
+    --btn-4: #ffeaa7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jua', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+.game-container {
+    background: var(--card-bg);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 0 20px rgba(255,255,255,0.5);
+    border: 8px solid white;
+    position: relative;
+    z-index: 10;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+    margin-bottom: 20px;
+    background: #ffecd2;
+    padding: 10px 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 0 #edc38e;
+}
+
+.score-board, .combo-board {
+    font-weight: bold;
+    color: #d35400;
+}
+
+.combo-board {
+    color: #c0392b;
+}
+
+.character-area {
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.mascot {
+    font-size: 80px;
+    display: inline-block;
+    animation: bounce 2s infinite;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,0.2));
+}
+
+.speech-bubble {
+    background: white;
+    border-radius: 20px;
+    padding: 10px 20px;
+    display: inline-block;
+    position: relative;
+    border: 3px solid #ff9a9e;
+    font-size: 20px;
+    color: #e84393;
+    box-shadow: 0 4px 0 #ff9a9e;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.speech-bubble::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 10px 10px;
+    border-style: solid;
+    border-color: transparent transparent #ff9a9e transparent;
+}
+
+.question-board {
+    background: #74b9ff;
+    color: white;
+    font-size: 60px;
+    text-align: center;
+    padding: 30px 10px;
+    border-radius: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 0 #0984e3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+#answer-box {
+    background: white;
+    color: #0984e3;
+    min-width: 80px;
+    height: 80px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    box-shadow: inset 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.options-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.option-btn {
+    font-family: 'Jua', sans-serif;
+    font-size: 40px;
+    padding: 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    color: #2d3436;
+    transition: all 0.1s;
+    position: relative;
+    overflow: hidden;
+}
+
+.option-btn:nth-child(1) { background-color: var(--btn-1); box-shadow: 0 6px 0 #d63031; }
+.option-btn:nth-child(2) { background-color: var(--btn-2); box-shadow: 0 6px 0 #0984e3; }
+.option-btn:nth-child(3) { background-color: var(--btn-3); box-shadow: 0 6px 0 #00b894; }
+.option-btn:nth-child(4) { background-color: var(--btn-4); box-shadow: 0 6px 0 #fdcb6e; }
+
+.option-btn:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 transparent !important;
+}
+
+.option-btn.correct {
+    animation: successPulse 0.5s ease;
+}
+
+.option-btn.wrong {
+    animation: shake 0.5s ease;
+    opacity: 0.7;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes successPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); filter: brightness(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-10px); }
+    40%, 80% { transform: translateX(10px); }
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+.effect {
+    position: absolute;
+    font-size: 40px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 100;
+    animation: floatUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #f00;
+    z-index: 5;
+}
